@@ -2,6 +2,8 @@
 
 Claude Code çalışanlarınızı tek ekranda toplayan yerel bir 3D ofis. Masalar hazır, iş tanımları boş gelir: indirirsiniz, Claude size sorular sorar ve ofisi sizin işinize göre doldurur.
 
+**[Tarayıcıda dene](https://batuhanduyar01-cyber.github.io/ajan-ofisi/)**: kurulum gerekmez, görevler demo olarak oynar.
+
 ![Ofisin ekran görüntüsü](docs/onizleme.png)
 
 ## Gerekenler

@@ -2,6 +2,9 @@ const $ = (id) => document.getElementById(id);
 const yap = (etiket, ozellik = {}, ...cocuk) => { const e = Object.assign(document.createElement(etiket), ozellik); e.append(...cocuk.filter((x) => x != null)); return e; };
 const DURUM = { bosta: 'Boşta', calisiyor: 'Çalışıyor', bitti: 'Bitti', hata: 'Hata', sirada: 'Sırada', planlaniyor: 'Planlanıyor', durduruldu: 'Durduruldu' };
 const sayi = new Intl.NumberFormat('tr-TR');
+// Kendi bilgisayarı dışında açılırsa tanıtım sayfası olarak çalışır.
+const TANITIM = !['127.0.0.1', 'localhost'].includes(location.hostname) || new URLSearchParams(location.search).has('tanitim');
+const tanitim = TANITIM ? await import('./tanitim.js') : null;
 let veri = null, secili = 'otomatik', ofis = null, kart = false;
 const acik = new Set();
 
@@ -10,7 +13,7 @@ function sec(id) { secili = id; $('hedef').value = id; $('formHata').textContent
 function kisi(c) {
   const b = yap('button', { type: 'button', className: 'kisi', onclick: () => sec(c.id) },
     yap('b', { textContent: c.ad }), yap('em', { className: c.durum, textContent: c.hatali ? 'Ayar hatası' : c.durum === 'bosta' && !c.hazir ? 'Boş masa' : DURUM[c.durum] }),
-    yap('span', { textContent: c.durum === 'calisiyor' ? c.not : c.aciklama || 'İş tanımı henüz yazılmadı' }));
+    yap('span', { textContent: c.durum === 'calisiyor' ? c.not : c.aciklama || (TANITIM ? 'İş tanımını kuran kişi yazar' : 'İş tanımı henüz yazılmadı') }));
   if (c.rutin.length) b.append(yap('span', { textContent: 'Rutin: ' + c.rutin.join(', ') }));
   b.dataset.odak = 'kisi-' + c.id;
   b.setAttribute('aria-pressed', String(secili === c.id));
@@ -56,8 +59,9 @@ function ciz() {
   const u = [...veri.hatalar];
   if (!veri.claudeVar) u.unshift('Claude Code bulunamadı. ofis.config.json içindeki claudeYolu alanına tam yolunu yazın.');
   if (veri.apiUyari) u.unshift('Ücretli API anahtarı kullanılıyor. Görevler abonelikten değil, API hesabından ödenir.');
-  if (!hazir && !u.length) u.push('Masalar hazır, iş tanımları boş. Bu klasörde Claude Code\'u açıp /kur yazın. Önce ofisi denemek için Demo kutusunu işaretleyip bir görev verin.');
+  if (!TANITIM && !hazir && !u.length) u.push('Masalar hazır, iş tanımları boş. Bu klasörde Claude Code\'u açıp /kur yazın. Önce ofisi denemek için Demo kutusunu işaretleyip bir görev verin.');
   $('uyari').hidden = !u.length; $('uyari').textContent = u.join('\n');
+  if (TANITIM) { $('uyari').hidden = false; $('uyari').replaceChildren('Bu bir tanıtım: ofisi gezin, bir görev verin. Gerçek Claude çalışmaz. ', yap('a', { href: 'https://github.com/batuhanduyar01-cyber/ajan-ofisi', textContent: 'Kendi ofisini kur' })); }
   const secenek = [['otomatik', `${veri.ofis.mudur} karar versin`], ...veri.calisanlar.map((c) => [c.id, c.hazir ? c.ad : `${c.ad} (boş masa)`])];
   if (!secenek.some(([v]) => v === secili)) secili = 'otomatik';
   if ($('hedef').dataset.imza !== JSON.stringify(secenek)) { $('hedef').dataset.imza = JSON.stringify(secenek); $('hedef').replaceChildren(...secenek.map(([v, t]) => new Option(t, v))); }
@@ -69,6 +73,7 @@ function ciz() {
   if (!kart) ofis?.guncelle(veri, secili);
 }
 async function gonder(adres, govde) {
+  if (tanitim) return tanitim.gonder(adres, govde);
   const r = await fetch(adres, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(govde) });
   const v = await r.json(); if (!r.ok) throw new Error(v.hata); return v;
 }
@@ -103,8 +108,11 @@ function sinema(a) { document.body.classList.toggle('sinema', a); $('sinemaCik')
 $('sinemaDugme').onclick = () => sinema(true); $('sinemaCik').onclick = () => sinema(false);
 addEventListener('keydown', (e) => { if (e.key === 'Escape' && document.body.classList.contains('sinema')) sinema(false); });
 
-const akis = new EventSource('/api/akis');
-akis.onmessage = (e) => { veri = JSON.parse(e.data); ciz(); };
-akis.onerror = () => { $('uyari').hidden = false; $('uyari').textContent = 'Ofisle bağlantı koptu. Başlatma dosyasını yeniden açın; sayfa kendiliğinden bağlanır.'; };
-try { const { kur } = await import('/ofis3d.js'); ofis = kur($('ofis3d'), $('etiketler'), sec); isikSec(isik); globalThis.ofisBilgi = ofis.bilgi; if (innerWidth <= 820) gorunum(true); else ciz(); }
+if (TANITIM) { $('demo').checked = true; $('demo').disabled = true; tanitim.basla((v) => { veri = v; ciz(); }); }
+else {
+  const akis = new EventSource('/api/akis');
+  akis.onmessage = (e) => { veri = JSON.parse(e.data); ciz(); };
+  akis.onerror = () => { $('uyari').hidden = false; $('uyari').textContent = 'Ofisle bağlantı koptu. Başlatma dosyasını yeniden açın; sayfa kendiliğinden bağlanır.'; };
+}
+try { const { kur } = await import('./ofis3d.js'); ofis = kur($('ofis3d'), $('etiketler'), sec); isikSec(isik); globalThis.ofisBilgi = ofis.bilgi; if (innerWidth <= 820 && !TANITIM) gorunum(true); else ciz(); }
 catch (e) { console.error(e); $('gorunumDugme').hidden = true; document.querySelector('.modlar').hidden = true; gorunum(true); }
