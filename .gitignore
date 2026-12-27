@@ -1,0 +1,10 @@
+# Kişisel dosyalar: bunlar asla depoya girmez
+ofis.config.json
+gizli.json
+calisanlar/
+veri/
+ofis-ciktilari/
+.env*
+.claude/settings.local.json
+node_modules/
+.DS_Store

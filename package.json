@@ -1,0 +1,14 @@
+{
+  "name": "ajan-ofisi",
+  "version": "1.0.0",
+  "description": "Claude Code çalışanlarını tek ekranda toplayan yerel 3D ofis şablonu",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node server.js",
+    "kontrol": "node server.js --kontrol",
+    "test": "node --test test/ofis.test.js"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "ofis": { "ad": "Ajan Ofisi", "patron": "", "port": 4747 },
+  "claudeYolu": "",
+  "ucretliApiKullan": false,
+  "gorevSuresiDakika": 30,
+  "genelMudur": { "ad": "Genel Müdür", "model": "sonnet" },
+  "ekipler": [
+    { "id": "ekip-1", "ad": "Ekip 1", "renk": "#d9583b" },
+    { "id": "ekip-2", "ad": "Ekip 2", "renk": "#2f7f79" },
+    { "id": "ekip-3", "ad": "Ekip 3", "renk": "#4c62b8" },
+    { "id": "ekip-4", "ad": "Ekip 4", "renk": "#c98a1b" }
+  ],
+  "calisanlar": [
+    { "id": "calisan-1", "ad": "", "ekip": "ekip-1", "klasor": "calisanlar/calisan-1", "aciklama": "", "model": "sonnet", "araclar": ["Read", "Glob", "Grep"], "mcpIzin": {}, "rutinler": [] },
+    { "id": "calisan-2", "ad": "", "ekip": "ekip-1", "klasor": "calisanlar/calisan-2", "aciklama": "", "model": "sonnet", "araclar": ["Read", "Glob", "Grep"], "mcpIzin": {}, "rutinler": [] },
+    { "id": "calisan-3", "ad": "", "ekip": "ekip-2", "klasor": "calisanlar/calisan-3", "aciklama": "", "model": "sonnet", "araclar": ["Read", "Glob", "Grep"], "mcpIzin": {}, "rutinler": [] },
+    { "id": "calisan-4", "ad": "", "ekip": "ekip-2", "klasor": "calisanlar/calisan-4", "aciklama": "", "model": "sonnet", "araclar": ["Read", "Glob", "Grep"], "mcpIzin": {}, "rutinler": [] },
+    { "id": "calisan-5", "ad": "", "ekip": "ekip-3", "klasor": "calisanlar/calisan-5", "aciklama": "", "model": "sonnet", "araclar": ["Read", "Glob", "Grep"], "mcpIzin": {}, "rutinler": [] },
+    { "id": "calisan-6", "ad": "", "ekip": "ekip-3", "klasor": "calisanlar/calisan-6", "aciklama": "", "model": "sonnet", "araclar": ["Read", "Glob", "Grep"], "mcpIzin": {}, "rutinler": [] },
+    { "id": "calisan-7", "ad": "", "ekip": "ekip-4", "klasor": "calisanlar/calisan-7", "aciklama": "", "model": "sonnet", "araclar": ["Read", "Glob", "Grep"], "mcpIzin": {}, "rutinler": [] },
+    { "id": "calisan-8", "ad": "", "ekip": "ekip-4", "klasor": "calisanlar/calisan-8", "aciklama": "", "model": "sonnet", "araclar": ["Read", "Glob", "Grep"], "mcpIzin": {}, "rutinler": [] }
+  ],
+  "yasakKlasorler": [],
+  "gizliAdlar": {}
+}
