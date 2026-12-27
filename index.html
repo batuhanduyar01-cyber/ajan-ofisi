@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ajan Ofisi</title>
+<link rel="icon" href="/icon.svg">
+<link rel="stylesheet" href="/stil.css">
+</head>
+<body>
+<main id="sahne">
+  <div id="ofis3d" aria-hidden="true"></div>
+  <div id="etiketler"></div>
+  <div id="kartlar" hidden></div>
+</main>
+<header>
+  <h1 id="ofisAdi">Ajan Ofisi</h1>
+  <p id="ozet"></p>
+  <button id="gorunumDugme" type="button">Kart görünümü</button>
+</header>
+<div id="uyari" role="status" hidden></div>
+<aside aria-label="Ofis paneli">
+  <div class="sekmeler" role="tablist">
+    <button role="tab" id="sekmeEkip" aria-controls="ekip" aria-selected="true" type="button">Ekip</button>
+    <button role="tab" id="sekmeGorev" aria-controls="gorevler" aria-selected="false" type="button">Görevler</button>
+  </div>
+  <div id="ekip" role="tabpanel" aria-labelledby="sekmeEkip"></div>
+  <div id="gorevler" role="tabpanel" aria-labelledby="sekmeGorev" hidden></div>
+</aside>
+<form id="form">
+  <label class="gizli" for="metin">Görev</label>
+  <textarea id="metin" rows="2" placeholder="Ekibine bir görev yaz" required></textarea>
+  <div class="satir">
+    <label for="hedef">Kime</label>
+    <select id="hedef"></select>
+    <label class="demo"><input type="checkbox" id="demo"> Demo <span>token harcamaz</span></label>
+    <button class="ana" type="submit">Görevi ver</button>
+  </div>
+  <p id="formHata" role="alert"></p>
+</form>
+<script type="module" src="/app.js"></script>
+</body>
+</html>
