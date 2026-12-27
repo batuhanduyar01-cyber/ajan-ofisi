@@ -24,6 +24,14 @@ Başka bir şey kurulmaz; `npm install` gerekmez.
 
 Önce ofise bakmak isterseniz başlatma dosyasını açın, **Demo** kutusunu işaretleyip bir görev verin. Demo token harcamaz.
 
+## Ofiste neler var
+
+- **Gündüz, akşam ve gece:** saate göre kendiliğinden değişir ya da siz seçersiniz.
+- **Yaşayan ekip:** boştaki çalışanlar kahve alır, kanepede oturur, masa tenisi oynar. Görev gelince masalarına döner.
+- **Görev akışı:** Genel müdürden masaya kâğıt uçak gider, ekran canlanır, iş bitince konfeti patlar.
+- **Sinema:** panelleri gizler ve kamerayı yavaşça döndürür; ekran kaydı için uygundur. Çıkmak için Esc.
+- **Kart görünümü:** 3D'yi zorlayan bilgisayarlar için sade ekran.
+
 ## Claude Code komutları
 
 | Komut | Ne yapar |
