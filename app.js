@@ -5,7 +5,7 @@ const sayi = new Intl.NumberFormat('tr-TR');
 let veri = null, secili = 'otomatik', ofis = null, kart = false;
 const acik = new Set();
 
-function sec(id) { secili = id; $('hedef').value = id; $('formHata').textContent = ''; ciz(); $('metin').focus(); }
+function sec(id) { secili = id; $('hedef').value = id; $('formHata').textContent = ''; ciz(); if (id === 'otomatik') ofis?.genel(); else ofis?.odakla(id); $('metin').focus({ preventScroll: true }); }
 
 function kisi(c) {
   const b = yap('button', { type: 'button', className: 'kisi', onclick: () => sec(c.id) },
@@ -85,11 +85,26 @@ $('form').onsubmit = async (e) => {
   catch (h) { $('formHata').textContent = h instanceof TypeError ? 'Ofise ulaşılamıyor. Başlatma dosyasını yeniden açın.' : h.message; }
   d.disabled = false;
 };
-function gorunum(k) { kart = k; $('kartlar').hidden = !k; $('ofis3d').hidden = $('etiketler').hidden = k; $('gorunumDugme').textContent = k ? '3D ofis' : 'Kart görünümü'; ciz(); }
+function gorunum(k) { kart = k; $('kartlar').hidden = !k; $('ofis3d').hidden = $('etiketler').hidden = $('genelDugme').hidden = $('sinemaDugme').hidden = k; $('gorunumDugme').textContent = k ? '3D ofis' : 'Kart görünümü'; ciz(); }
 $('gorunumDugme').onclick = () => gorunum(!kart);
+
+// Işık modu: seçim bu tarayıcıda hatırlanır.
+let isik = localStorage.getItem('ofis-isik') || 'oto';
+function isikSec(m) {
+  isik = m; localStorage.setItem('ofis-isik', m);
+  const s = new Date().getHours(), g = m !== 'oto' ? m : s >= 7 && s < 17 ? 'gunduz' : s >= 17 && s < 20 ? 'aksam' : 'gece';
+  document.documentElement.dataset.mod = g; ofis?.mod(g);
+  document.querySelectorAll('[data-mod][type]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.mod === m)));
+}
+document.querySelectorAll('.modlar button').forEach((b) => { b.onclick = () => isikSec(b.dataset.mod); });
+setInterval(() => { if (isik === 'oto') isikSec('oto'); }, 60000); isikSec(isik);
+$('genelDugme').onclick = () => { secili = 'otomatik'; ciz(); ofis?.genel(); };
+function sinema(a) { document.body.classList.toggle('sinema', a); $('sinemaCik').hidden = !a; ofis?.sinema(a); (a ? $('sinemaCik') : $('sinemaDugme')).focus(); }
+$('sinemaDugme').onclick = () => sinema(true); $('sinemaCik').onclick = () => sinema(false);
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && document.body.classList.contains('sinema')) sinema(false); });
 
 const akis = new EventSource('/api/akis');
 akis.onmessage = (e) => { veri = JSON.parse(e.data); ciz(); };
 akis.onerror = () => { $('uyari').hidden = false; $('uyari').textContent = 'Ofisle bağlantı koptu. Başlatma dosyasını yeniden açın; sayfa kendiliğinden bağlanır.'; };
-try { const { kur } = await import('/ofis3d.js'); ofis = kur($('ofis3d'), $('etiketler'), sec); if (innerWidth <= 820) gorunum(true); else ciz(); }
-catch (e) { console.error(e); $('gorunumDugme').hidden = true; gorunum(true); }
+try { const { kur } = await import('/ofis3d.js'); ofis = kur($('ofis3d'), $('etiketler'), sec); isikSec(isik); globalThis.ofisBilgi = ofis.bilgi; if (innerWidth <= 820) gorunum(true); else ciz(); }
+catch (e) { console.error(e); $('gorunumDugme').hidden = true; document.querySelector('.modlar').hidden = true; gorunum(true); }

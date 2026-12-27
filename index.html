@@ -16,10 +16,18 @@
 <header>
   <h1 id="ofisAdi">Ajan Ofisi</h1>
   <p id="ozet"></p>
-  <button id="gorunumDugme" type="button">Kart görünümü</button>
 </header>
-<div id="uyari" role="status" hidden></div>
+<nav aria-label="Görünüm">
+  <div class="modlar" role="group" aria-label="Işık">
+    <button type="button" data-mod="oto">Saate göre</button><button type="button" data-mod="gunduz">Gündüz</button><button type="button" data-mod="aksam">Akşam</button><button type="button" data-mod="gece">Gece</button>
+  </div>
+  <button id="genelDugme" type="button">Tüm ofis</button>
+  <button id="sinemaDugme" type="button">Sinema</button>
+  <button id="gorunumDugme" type="button">Kart görünümü</button>
+</nav>
+<button id="sinemaCik" type="button" hidden>Sinemadan çık</button>
 <aside aria-label="Ofis paneli">
+  <div id="uyari" role="status" hidden></div>
   <div class="sekmeler" role="tablist">
     <button role="tab" id="sekmeEkip" aria-controls="ekip" aria-selected="true" type="button">Ekip</button>
     <button role="tab" id="sekmeGorev" aria-controls="gorevler" aria-selected="false" type="button">Görevler</button>
